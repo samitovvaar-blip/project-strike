@@ -10,10 +10,13 @@
 <body>
   <canvas id="game" aria-label="Игровое поле Desert City"></canvas>
   <div id="hud">
-    <div class="top"><span class="brand">PROJECT <b>STRIKE</b></span><span id="mode">ТРЕНИРОВКА · DESERT CITY</span><span id="score">0 : 0</span></div>
+    <div class="top"><span class="brand">PROJECT <b>STRIKE</b></span><span id="mode">ТРЕНИРОВКА · DESERT CITY</span><span id="timer">1:30</span><span id="score">0 : 0</span></div>
+    <div class="matchline"><span id="side">СИНЯЯ КОМАНДА</span><span id="round">РАУНД 1 / 16</span><span id="players">5 × 5</span></div>
     <div id="banner"></div>
     <div class="crosshair">+</div>
-    <div class="bottom"><span id="health">ЗДОРОВЬЕ 100</span><span id="ammo">МЕТКИ 12 / 12</span><span id="rank">РЕЙТИНГ —</span></div>
+    <div class="bottom"><span id="health">✚ 100　 ◈ 0</span><span id="money">$ 800</span><span id="weapon">PISTOL</span><span id="ammo">12 / 48</span></div>
+    <div class="hints">B МАГАЗИН　 1–3 ОРУЖИЕ　 I ОСМОТР　 ПКМ ПРИЦЕЛ　 TAB ТАБЛИЦА</div>
+    <div id="scoreboard" class="scoreboard hidden"></div>
   </div>
   <div id="menu" class="overlay">
     <div class="panel">
@@ -21,11 +24,13 @@
       <h1>PROJECT <em>STRIKE</em></h1>
       <p>Тактическая тренировка на карте Desert City. Попадайте по ботам игровыми метками и удерживайте преимущество команды.</p>
       <div class="choices"><button id="start">Начать тренировку</button><button id="reset" class="secondary">Сбросить прогресс</button></div>
-      <div class="controls">WASD — движение · мышь — обзор · клик — метка · R — перезарядка · Shift — бег · Esc — пауза</div>
+      <div class="controls">WASD — движение · мышь — обзор · ЛКМ — выстрел · ПКМ — прицел · R — перезарядка · B — магазин · 1–3 — оружие · I — осмотр · Tab — таблица · Esc — пауза</div>
       <div id="stats"></div>
+      <div id="missions"></div>
       <small>Локальный прототип. Командная игра по сети появится на следующем этапе.</small>
     </div>
   </div>
+  <div id="shop" class="overlay hidden"><div class="panel shop-panel"><div class="eyebrow">СНАРЯЖЕНИЕ · DESERT CITY</div><h2>МАГАЗИН</h2><p id="shop-money"></p><div id="shop-items"></div><button id="close-shop" class="secondary">Вернуться в игру · B</button></div></div>
   <script src="game.js"></script>
 </body>
 </html>
