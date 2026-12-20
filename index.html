@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a20">
+  <title>PROJECT STRIKE — Desert City</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="game" aria-label="Игровое поле Desert City"></canvas>
+  <div id="hud">
+    <div class="top"><span class="brand">PROJECT <b>STRIKE</b></span><span id="mode">ТРЕНИРОВКА · DESERT CITY</span><span id="score">0 : 0</span></div>
+    <div id="banner"></div>
+    <div class="crosshair">+</div>
+    <div class="bottom"><span id="health">ЗДОРОВЬЕ 100</span><span id="ammo">МЕТКИ 12 / 12</span><span id="rank">РЕЙТИНГ —</span></div>
+  </div>
+  <div id="menu" class="overlay">
+    <div class="panel">
+      <div class="eyebrow">WINTER OPERATION 2027 · ПЕРВОЕ СОБЫТИЕ</div>
+      <h1>PROJECT <em>STRIKE</em></h1>
+      <p>Тактическая тренировка на карте Desert City. Попадайте по ботам игровыми метками и удерживайте преимущество команды.</p>
+      <div class="choices"><button id="start">Начать тренировку</button><button id="reset" class="secondary">Сбросить прогресс</button></div>
+      <div class="controls">WASD — движение · мышь — обзор · клик — метка · R — перезарядка · Shift — бег · Esc — пауза</div>
+      <div id="stats"></div>
+      <small>Локальный прототип. Командная игра по сети появится на следующем этапе.</small>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
