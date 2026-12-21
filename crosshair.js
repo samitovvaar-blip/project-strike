@@ -1,0 +1,16 @@
+(() => {
+  'use strict';
+  const defaults={shape:'cross',color:'#69ffb4',size:10,thickness:2,gap:4,outline:true,stabilization:5};
+  const key='project-strike-crosshair-v1';
+  function normalize(value){const s={...defaults,...value};if(!['cross','dot','ring'].includes(s.shape))s.shape='cross';if(!/^#[0-9a-f]{6}$/i.test(s.color))s.color=defaults.color;for(const [k,min,max] of [['size',2,24],['thickness',1,6],['gap',0,14],['stabilization',0,10]])s[k]=Math.max(min,Math.min(max,Number(s[k])||0));s.outline=Boolean(s.outline);return s}
+  let settings;try{settings=normalize(JSON.parse(localStorage.getItem(key))||{})}catch{settings={...defaults}}
+  let pending=0;
+  window.StrikeAim={push(dx){if(Number.isFinite(dx))pending+=dx*.0025},step(dt){const alpha=settings.stabilization===0?1:1-Math.exp(-dt/(.008*settings.stabilization));const delta=pending*alpha;pending-=delta;return delta},clear(){pending=0}};
+  const panel=document.createElement('details');panel.className='aim-settings';panel.innerHTML=`<summary>Настроить прицел</summary><div class="aim-preview"><div class="custom-reticle" aria-label="Предпросмотр прицела"></div></div><div class="aim-fields"><label>Форма <select name="shape"><option value="cross">Крест</option><option value="dot">Точка</option><option value="ring">Круг</option></select></label><label>Цвет <input name="color" type="color"></label>${[['size','Размер',2,24],['thickness','Толщина',1,6],['gap','Зазор',0,14],['stabilization','Стабилизация',0,10]].map(([name,label,min,max])=>`<label>${label} <output data-value="${name}"></output><input name="${name}" type="range" min="${min}" max="${max}" step="1"></label>`).join('')}<label><input name="outline" type="checkbox"> Тёмная обводка</label></div><small>Стабилизация сглаживает движения мыши: 0 — без сглаживания, 5 — умеренное. Прицел всегда показывает центр выстрела. Настройки сохраняются только в этом браузере.</small><button type="button" class="secondary" id="aim-reset">Сбросить прицел</button>`;
+  document.querySelector('#menu .controls').before(panel);
+  const reticle=document.querySelector('.crosshair');reticle.classList.add('custom-reticle');reticle.textContent='';reticle.setAttribute('aria-hidden','true');
+  function paint(){for(const el of [reticle,panel.querySelector('.custom-reticle')]){el.dataset.shape=settings.shape;el.style.setProperty('--aim-color',settings.color);el.style.setProperty('--aim-size',settings.size+'px');el.style.setProperty('--aim-thickness',settings.thickness+'px');el.style.setProperty('--aim-gap',settings.gap+'px');el.classList.toggle('outlined',settings.outline);el.innerHTML='<i class="arm left"></i><i class="arm right"></i><i class="arm top"></i><i class="arm bottom"></i><i class="center"></i>'}for(const field of panel.querySelectorAll('[name]')){if(field.type==='checkbox')field.checked=settings[field.name];else field.value=settings[field.name]}for(const out of panel.querySelectorAll('output'))out.value=settings[out.dataset.value];}
+  function save(){try{localStorage.setItem(key,JSON.stringify(settings))}catch{}paint()}
+  panel.addEventListener('input',e=>{if(!e.target.name)return;settings=normalize({...settings,[e.target.name]:e.target.type==='checkbox'?e.target.checked:e.target.value});save()});
+  panel.querySelector('#aim-reset').addEventListener('click',()=>{settings={...defaults};save()});paint();
+})();
